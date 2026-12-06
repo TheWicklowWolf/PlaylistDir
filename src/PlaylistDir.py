@@ -74,8 +74,9 @@ class Data_Handler:
     def refresh_jellyfin(self):
         try:
             logger.info("Attempting Jellyfin Sync")
-            url = f"{self.jellyfin_address}/Library/Refresh?api_key={self.jellyfin_token}"
-            response = requests.post(url)
+            url = f"{self.jellyfin_address.rstrip('/')}/Library/Refresh"
+            headers = {"Authorization": f'MediaBrowser Token="{self.jellyfin_token}"'}
+            response = requests.post(url, headers=headers, timeout=30)
             if response.status_code == 204:
                 logger.info("Jellyfin Library refresh request successful.")
                 return "Success"
